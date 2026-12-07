@@ -25,7 +25,7 @@
 .kicker { font: 580 .73rem/1.4 var(--font-mono), monospace; text-transform: uppercase; letter-spacing: .09em; }
 .heroCopy .kicker { color: #b6cfea; }
 .site h1 { font-size: clamp(2.9rem,6.2vw,6rem); line-height: .99; font-weight: 630; letter-spacing: -.075em; margin-block: 15px 20px; }
-.heroCopy h1 { font-size: clamp(2.8rem,5.1vw,5.2rem); }
+.heroCopy h1 { font-size: clamp(2.65rem,4.1vw,4.35rem); }
 .heroCopy > p:not(.kicker) { max-width: 34ch; font-size: 1.02rem; line-height: 1.57; color: #ccdaea; }
 .site .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; width: fit-content; max-width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid currentColor; color: #fff; background: var(--ink); text-decoration: none; font-size: .84rem; line-height: 1.35; font-weight: 640; }
 .site .button:hover { background: #264365; }
