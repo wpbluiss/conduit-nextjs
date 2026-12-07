@@ -9,7 +9,6 @@ import "@/styles/praxis-design-language.css";
 // engineering-cinema.css and memory-canvas.css are app-console-only —
 // imported in src/app/app/layout.tsx so marketing pages don't pay the ~36 KB.
 import { ThemeBoot } from "@/components/conduit/ThemeBoot";
-import { PwaInstaller } from "@/components/conduit/PwaInstaller";
 import { CookieConsentBanner } from "@/components/conduit/CookieConsentBanner";
 import { PostHogProvider } from "@/components/PostHogProvider";
 
@@ -75,7 +74,6 @@ export default function RootLayout({
         <PostHogProvider>
           <div id="main-content">{children}</div>
         </PostHogProvider>
-        <PwaInstaller />
         <CookieConsentBanner />
       </body>
     </html>

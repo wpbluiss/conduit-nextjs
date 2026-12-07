@@ -9,7 +9,7 @@
   font-family: var(--font-sans), Arial, sans-serif;
   min-height: 100vh;
 }
-.site :is(h1,h2,p,figure,dl,dd,ul,ol) { margin: 0; }
+.site :where(h1,h2,p,figure,dl,dd,ul,ol) { margin: 0; }
 .site a { color: inherit; }
 .site :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid #376dae; outline-offset: 4px; }
 .header { border-bottom: 1px solid var(--line); }
@@ -67,7 +67,7 @@
 .homeServices li a > span:first-child > span { color:var(--muted); font-size:.83rem; line-height:1.45; }
 .homeServices strong { font-size:.96rem; }
 .pageIntro { padding-block: clamp(42px,8vw,105px) 37px; border-bottom: 1px solid var(--line); }
-.pageIntro h1 { max-width: 16ch; }
+.pageIntro h1 { max-width: 16ch; text-wrap: balance; }
 .pageSummary { max-width: 54ch; color: var(--muted); line-height:1.6; }
 .list,.specs,.phases,.prose,.faq { padding-block: 24px 44px; }
 .list article,.specs > div { display:grid; grid-template-columns:1fr 1.1fr; gap:24px; border-bottom:1px solid var(--line); align-items:baseline; padding:17px 0; max-width:950px; }
@@ -103,7 +103,7 @@
   .heroCopy { padding:36px; }
 }
 @media(max-width:700px) {
-  .frame,.hero,.homeServices,.pageIntro,.list,.specs,.phases,.prose,.faq,.demo,.contactPage,.contactStrip,.footerTop,.footerBottom { width:calc(100% - 32px); }
+  .frame,.hero,.homeServices,.pageIntro,.list,.specs,.phases,.prose,.faq,.demo,.contactPage,.contactStrip,.footerTop,.footerBottom { width:calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); }
   .frame { min-height:62px; position:relative; justify-content:space-between; gap:10px; }
   .frame img { width:133px; height:auto; }
   .desktopNav { display:none; }
@@ -119,7 +119,9 @@
   .homeServices ul,.list article,.specs > div,.contactPage { grid-template-columns:1fr; }
   .homeServices li + li { border-left:0; border-top:1px solid var(--line); }
   .homeServices li a { padding-inline:0; }
+  .pageIntro h1 { font-size: clamp(2rem, 8.2vw, 3.2rem); letter-spacing: -.058em; }
   .list article,.specs > div { gap:6px; }
   .contactPage { padding-block:35px 47px; }
+  .site .contactPage :is(input, select, textarea) { font-size: 16px; }
   .footerTop { grid-template-columns:1fr 1fr; }
 }

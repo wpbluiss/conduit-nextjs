@@ -15,18 +15,17 @@ export function PwaInstaller() {
   const [iosHint, setIosHint] = useState(false);
 
   useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
-
-      // When a new SW activates via skipWaiting(), reload once so the client
-      // gets fresh HTML + chunks instead of the pre-deploy app shell.
-      let refreshed = false;
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!refreshed) {
-          refreshed = true;
-          window.location.reload();
-        }
-      });
+    const worker = navigator.serviceWorker;
+    let refreshed = false;
+    const onWorkerChange = () => {
+      if (!refreshed) {
+        refreshed = true;
+        window.location.reload();
+      }
+    };
+    if (worker) {
+      worker.register("/sw.js", { scope: "/" }).catch(() => {});
+      worker.addEventListener("controllerchange", onWorkerChange);
     }
 
     const dismissed = localStorage.getItem("praxis.install.dismissed");
@@ -34,7 +33,7 @@ export function PwaInstaller() {
       window.matchMedia("(display-mode: standalone)").matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone ===
         true;
-    if (standalone || dismissed) return;
+    if (standalone || dismissed) return () => worker?.removeEventListener("controllerchange", onWorkerChange);
 
     const onPrompt = (e: Event) => {
       e.preventDefault();
@@ -52,7 +51,10 @@ export function PwaInstaller() {
       setShow(true);
     }
 
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      worker?.removeEventListener("controllerchange", onWorkerChange);
+    };
   }, []);
 
   function dismiss() {
