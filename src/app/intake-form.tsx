@@ -1,11 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/analytics/track";
 import { submitIntake } from "./intake-action";
 import styles from "./integration.module.css";
 
 export function IntakeForm() {
   const [state, action, pending] = useActionState(submitIntake, { status: "idle" as const, message: "" });
+
+  useEffect(() => {
+    if (state.status === "success") track("project_request_submitted");
+  }, [state.status]);
 
   if (state.status === "success") return <p className={styles.success} role="status">{state.message}</p>;
 

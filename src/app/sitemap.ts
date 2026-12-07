@@ -6,10 +6,7 @@ const BASE = "https://conduitai.io";
 
 const STATIC_ROUTES: MetadataRoute.Sitemap = [
   { url: BASE, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-  { url: `${BASE}/pricing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-  { url: `${BASE}/approach`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-  { url: `${BASE}/products`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/customers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/customers/lunaro`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
   { url: `${BASE}/trust`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
