@@ -18,8 +18,8 @@ export function PageIntro({ label, title, description }: { label: string; title:
   );
 }
 
-export function ContactStrip({ title = "Have a workflow in mind?" }: { title?: string }) {
-  return <aside className={s.contactStrip}><h2>{title}</h2><Link href="/contact" className={s.button}>Request a workflow review <Arrow /></Link></aside>;
+export function ContactStrip({ title = "Discuss your operations" }: { title?: string }) {
+  return <aside className={s.contactStrip}><h2>{title}</h2><Link href="/contact" className={s.button}>Discuss an integration <Arrow /></Link></aside>;
 }
 
 export function LegalDocument({ title, description, sections, draft }: {

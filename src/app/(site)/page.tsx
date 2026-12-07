@@ -1,11 +1,22 @@
-import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 import Link from "next/link";
 import { AnalyticsPageView } from "@/components/conduit/AnalyticsPageView";
+import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 import { siteMetadata } from "@/components/marketing/conduit-site/Content";
-import { services } from "@/components/marketing/conduit-site/services";
 import s from "@/components/marketing/conduit-site/site.module.css";
 
-export const metadata = siteMetadata("AI integration for service businesses", "/", "Conduit AI builds sales, operations, and knowledge workflows for service businesses.");
+export const metadata = siteMetadata("AI operations for multi-location businesses", "/", "Conduit AI connects intake, follow-up, and reporting across locations so operations leaders can see what needs attention.");
+
+const locations = [
+  ["North", "Quote request", "Assigned"],
+  ["Central", "Service follow-up", "Due today"],
+  ["South", "Weekly report", "Ready"],
+] as const;
+
+const capabilities = [
+  ["/services/sales-workflows", "Intake and follow-up"],
+  ["/services/operations-reporting", "Operations reporting"],
+  ["/services/internal-knowledge", "Team knowledge"],
+] as const;
 
 export default function Home() {
   return (
@@ -13,25 +24,24 @@ export default function Home() {
       <AnalyticsPageView />
       <section className={s.hero}>
         <div className={s.heroCopy}>
-          <p className={s.kicker}>AI integration for service businesses</p>
-          <h1>Make the<br />handoff work.</h1>
-          <p>From first inquiry to follow-up, Conduit connects the tools your team already uses.</p>
-          <Link href="/contact" className={s.button}>Request a workflow review <Arrow /></Link>
+          <p className={s.kicker}>AI integration for multi-location businesses</p>
+          <h1>Run every location<br />to the same standard.</h1>
+          <p>Connect intake, follow-up, and reporting across locations. See what needs attention and who owns it.</p>
+          <Link href="/contact" className={s.button}>Discuss an integration <Arrow /></Link>
         </div>
-        <figure className={s.diagram}>
-          <figcaption><span>Lead routing</span><span>Workflow example</span></figcaption>
-          <div className={s.map}>
-            <div className={s.mapInput}><small>INBOUND</small><strong>Quote request</strong></div>
-            <div className={s.mapSwitch}><small>CONDUIT</small><strong>Assign an owner</strong></div>
-            <div className={s.mapMain}><small>NEXT ACTION</small><strong>Follow-up due</strong></div>
-            <div className={s.mapAlt}><small>IF DETAILS ARE MISSING</small><strong>Flag for review</strong></div>
-          </div>
+        <figure className={s.portfolio}>
+          <figcaption><strong>Operations overview</strong><span>Illustrative workflow</span></figcaption>
+          <table>
+            <thead><tr><th scope="col">Location</th><th scope="col">Activity</th><th scope="col">Status</th></tr></thead>
+            <tbody>{locations.map(([location, activity, status]) => (
+              <tr key={location}><th scope="row">{location}</th><td>{activity}</td><td><span data-due={status === "Due today"}>{status}</span></td></tr>
+            ))}</tbody>
+          </table>
           <Link href="/work">See the workflow <Arrow /></Link>
         </figure>
       </section>
-      <section className={s.homeServices} aria-labelledby="service-heading">
-        <div className={s.sectionTitle}><h2 id="service-heading">What we build</h2><Link href="/services">View services <Arrow /></Link></div>
-        <ul>{services.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}><span><strong>{service.title}</strong><span>{service.description}</span></span><Arrow /></Link></li>)}</ul>
+      <section className={s.homeServices} aria-label="Integration services">
+        <ul>{capabilities.map(([href, title]) => <li key={href}><Link href={href}><strong>{title}</strong><Arrow /></Link></li>)}</ul>
       </section>
     </>
   );

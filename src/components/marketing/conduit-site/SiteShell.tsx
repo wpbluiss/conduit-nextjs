@@ -1,6 +1,5 @@
 "use client";
 
-import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +12,7 @@ const navigation = [
   ["/work", "Our work"],
   ["/approach", "Approach"],
   ["/about", "About"],
+  ["/contact", "Contact"],
 ] as const;
 
 function NavLinks({ path }: { path: string }) {
@@ -29,10 +29,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className={s.frame}>
           <Link href="/" aria-label="Conduit AI home"><Image src="/conduit-wordmark-black.png" alt="Conduit AI" width={152} height={27} priority /></Link>
           <nav className={s.desktopNav} aria-label="Main navigation"><NavLinks path={path} /></nav>
-          <Link href="/contact" className={s.topCta}>Talk to Luis <Arrow /></Link>
           <details className={s.mobileNav} key={path}>
             <summary>Menu</summary>
-            <nav aria-label="Mobile navigation"><NavLinks path={path} /><Link href="/contact">Contact</Link><Link href="/faq">FAQs</Link></nav>
+            <nav aria-label="Mobile navigation"><NavLinks path={path} /><Link href="/faq">FAQs</Link></nav>
           </details>
         </div>
       </header>
