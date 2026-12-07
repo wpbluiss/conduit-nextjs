@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { randomUUID } from "node:crypto";
 import { ArrowRight } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { EmployeeAvatar } from "@/components/conduit/EmployeeBadge";
@@ -7,6 +8,7 @@ import { EMPLOYEES } from "@/lib/conduit/employees";
 import VoiceModeButton from "@/components/conduit/voice/VoiceModeButton";
 import EmployeeRightRail from "@/components/conduit/EmployeeRightRail";
 import LeadsTableClient from "./LeadsTableClient";
+import { FollowUpQueue, type FollowUpLead } from "./FollowUpQueue";
 
 interface Props {
   supabase: SupabaseClient;
@@ -16,7 +18,7 @@ interface Props {
 export default async function SalesWorkspace({ supabase, account }: Props) {
   const employee = EMPLOYEES.sales;
 
-  const [leadsQ, totalQ, withIntentQ] = await Promise.all([
+  const [leadsQ, totalQ, withIntentQ, cadenceQ] = await Promise.all([
     supabase
       .from("sales_leads")
       .select(
@@ -35,6 +37,15 @@ export default async function SalesWorkspace({ supabase, account }: Props) {
       .select("id", { count: "exact", head: true })
       .eq("account_id", account.id)
       .gt("intent_signal_score", 0),
+    account.internal_account ? supabase
+      .from("sales_leads")
+      .select("id,business_name,website,intent_signal_text,cadence_stage,cadence_due_at,cadence_touch_count,cadence_version,cadence_history")
+      .eq("account_id", account.id)
+      .or("status.neq.dead,cadence_stage.eq.opted_out")
+      .order("cadence_due_at", { ascending: true, nullsFirst: false })
+      .order("business_name")
+      .limit(100)
+      .returns<Omit<FollowUpLead, "request_id">[]>() : null,
   ]);
 
   const leads = leadsQ.data ?? [];
@@ -104,6 +115,12 @@ export default async function SalesWorkspace({ supabase, account }: Props) {
         </div>
       </div>
 
+      {cadenceQ && (
+        <FollowUpQueue
+          available={!cadenceQ.error}
+          leads={(cadenceQ.data ?? []).map((lead) => ({ ...lead, request_id: randomUUID() }))}
+        />
+      )}
       <LeadsTableClient
         initialLeads={leads as never[]}
         cities={cities}

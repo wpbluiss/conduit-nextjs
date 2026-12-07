@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 
 const ALLOWED_EVENTS = new Set([
   "page_view",
+  "project_request_submitted",
   "signup_started",
   "signup_completed",
   "onboarding_completed",

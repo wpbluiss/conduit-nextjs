@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getCurrentAccount } from "@/lib/conduit/account";
+import { PwaInstaller } from "@/components/conduit/PwaInstaller";
 import { Sidebar } from "@/components/conduit/Sidebar";
 import { OnboardingModal } from "@/components/conduit/OnboardingModal";
 import { UpgradeNudge } from "@/components/conduit/UpgradeNudge";
@@ -198,6 +199,7 @@ export default async function AppLayout({
       <ToastProvider>
       <PraxisCanvasTintProvider>
         <RouteProgress />
+        <PwaInstaller />
         <Sidebar
           userEmail={user.email ?? ""}
           accountName={account.name}

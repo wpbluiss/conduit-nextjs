@@ -1,6 +1,7 @@
 // Allowed event names — kept in sync with /api/conduit/track allowlist.
 export type AnalyticsEvent =
   | "page_view"
+  | "project_request_submitted"
   | "signup_started"
   | "signup_completed"
   | "onboarding_completed"

@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { PraxisButton } from "@/components/conduit/ui/Button";
+import styles from "./CookieConsentBanner.module.css";
 
+const SITE_ROUTES = new Set(["/", "/about", "/approach", "/pricing", "/trust", "/services", "/work", "/contact", "/faq", "/resources", "/partners"]);
 const STORAGE_KEY = "praxis.cookie_consent";
 
 export type ConsentValue = "accepted" | "declined";
@@ -15,31 +17,46 @@ export function getCookieConsent(): ConsentValue | null {
   return v === "accepted" || v === "declined" ? v : null;
 }
 
+function subscribe(onChange: () => void) {
+  window.addEventListener("praxis:consent", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("praxis:consent", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
 export function CookieConsentBanner() {
-  const [visible, setVisible] = useState(false);
+  const visible = useSyncExternalStore(subscribe, () => !getCookieConsent(), () => false);
   const pathname = usePathname();
   // On auth pages the logo anchors the top — keep banner at the bottom on all
   // breakpoints so it never obscures the wordmark.
   const isAuthPage = pathname?.startsWith("/auth");
 
-  useEffect(() => {
-    if (!getCookieConsent()) setVisible(true);
-  }, []);
-
   function accept() {
     localStorage.setItem(STORAGE_KEY, "accepted");
-    setVisible(false);
     // Gate: dispatch event so any analytics listener can initialize.
     window.dispatchEvent(new CustomEvent("praxis:consent", { detail: { accepted: true } }));
   }
 
   function decline() {
     localStorage.setItem(STORAGE_KEY, "declined");
-    setVisible(false);
     window.dispatchEvent(new CustomEvent("praxis:consent", { detail: { accepted: false } }));
   }
 
   if (!visible) return null;
+
+  if (SITE_ROUTES.has(pathname) || pathname.startsWith("/services/") || pathname.startsWith("/legal/") || pathname === "/customers" || pathname.startsWith("/customers/")) {
+    return (
+      <aside aria-label="Optional analytics" className={styles.marketing}>
+        <p>Allow optional analytics? <a href="/legal/privacy">Privacy policy</a></p>
+        <div className={styles.actions}>
+          <button type="button" onClick={decline}>Decline</button>
+          <button type="button" onClick={accept}>Accept</button>
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <div

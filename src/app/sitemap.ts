@@ -1,18 +1,16 @@
 import { MetadataRoute } from "next";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { services } from "@/components/marketing/conduit-site/services";
 
 const BASE = "https://conduitai.io";
 
 const STATIC_ROUTES: MetadataRoute.Sitemap = [
   { url: BASE, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-  { url: `${BASE}/pricing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  ...["services", "work", "approach", "pricing", "contact", "faq", "resources", "partners",
+    ...services.map(({ slug }) => `services/${slug}`),
+  ].map((path) => ({ url: `${BASE}/${path}`, changeFrequency: "monthly" as const })),
   { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-  { url: `${BASE}/approach`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-  { url: `${BASE}/products`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-  { url: `${BASE}/products/praxis-console`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-  { url: `${BASE}/products/praxis-hq`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-  { url: `${BASE}/products/praxis-mobile`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/customers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/customers/lunaro`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
   { url: `${BASE}/trust`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },

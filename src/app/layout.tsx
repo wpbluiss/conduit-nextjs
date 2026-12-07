@@ -9,7 +9,6 @@ import "@/styles/praxis-design-language.css";
 // engineering-cinema.css and memory-canvas.css are app-console-only —
 // imported in src/app/app/layout.tsx so marketing pages don't pay the ~36 KB.
 import { ThemeBoot } from "@/components/conduit/ThemeBoot";
-import { PwaInstaller } from "@/components/conduit/PwaInstaller";
 import { CookieConsentBanner } from "@/components/conduit/CookieConsentBanner";
 import { PostHogProvider } from "@/components/PostHogProvider";
 
@@ -44,36 +43,15 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://conduitai.io"),
-  title: "Conduit AI — Intelligence at work",
-  description:
-    "Conduit AI builds Praxis, the operating system for autonomous AI workforces. Voice, sales, engineering, ops, finance — running 24/7.",
-  manifest: "/manifest.json",
-  icons: {
-    icon: "/praxis-mark.png",
-    apple: "/praxis-mark.png",
-  },
+  title: "Conduit AI | Business AI Integration",
+  description: "Founder-led AI integration for service teams across the U.S.",
+  icons: { icon: "/conduit-brand-icon.png", apple: "/conduit-brand-icon.png" },
   openGraph: {
-    title: "Conduit AI — Intelligence at work",
-    description:
-      "Conduit AI builds Praxis, the operating system for autonomous AI workforces. Voice, sales, engineering, ops, finance — running 24/7.",
+    title: "Conduit AI | Business AI Integration",
+    description: "Connect your inbox, files and reporting with AI workflows.",
     url: "https://conduitai.io",
     siteName: "Conduit AI",
     type: "website",
-    images: [
-      {
-        url: "/api/og",
-        width: 1200,
-        height: 630,
-        alt: "Praxis — Your AI-powered business team",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Conduit AI — Intelligence at work",
-    description:
-      "Conduit AI builds Praxis, the operating system for autonomous AI workforces.",
-    images: ["/api/og"],
   },
 };
 
@@ -96,7 +74,6 @@ export default function RootLayout({
         <PostHogProvider>
           <div id="main-content">{children}</div>
         </PostHogProvider>
-        <PwaInstaller />
         <CookieConsentBanner />
       </body>
     </html>

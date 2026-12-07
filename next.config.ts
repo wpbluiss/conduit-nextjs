@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/affiliates.html", destination: "/partners", permanent: true },
+      { source: "/affiliates", destination: "/partners", permanent: true },
+      { source: "/products", destination: "/services", permanent: true },
+      { source: "/products/praxis-console", destination: "/services", permanent: true },
+      { source: "/products/praxis-hq", destination: "/services", permanent: true },
+      { source: "/products/praxis-mobile", destination: "/services", permanent: true },
+    ];
+  },
   images: {
     // Serve AVIF first (smallest), WebP as fallback. Cache optimized images
     // for 1 year — they're content-addressed by URL so busting is automatic.
