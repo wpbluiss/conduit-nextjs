@@ -1,5 +1,6 @@
-import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 "use client";
+
+import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 
 import Image from "next/image";
 import Link from "next/link";
