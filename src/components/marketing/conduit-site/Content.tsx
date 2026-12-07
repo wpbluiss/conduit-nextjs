@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/marketing/conduit-site/Arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./site.module.css";
@@ -18,7 +19,7 @@ export function PageIntro({ label, title, description }: { label: string; title:
 }
 
 export function ContactStrip({ title = "Have a workflow in mind?" }: { title?: string }) {
-  return <aside className={s.contactStrip}><h2>{title}</h2><Link href="/contact" className={s.button}>Request a workflow review <span aria-hidden="true">↗︎</span></Link></aside>;
+  return <aside className={s.contactStrip}><h2>{title}</h2><Link href="/contact" className={s.button}>Request a workflow review <Arrow /></Link></aside>;
 }
 
 export function LegalDocument({ title, description, sections, draft }: {
