@@ -1,0 +1,25 @@
+.marketing {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(530px, calc(100% - 36px));
+  padding: 12px 14px;
+  border: 1px solid #191b17;
+  box-shadow: 3px 3px #191b17;
+  background: #fafbf7;
+  color: #191b17;
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: .78rem;
+}
+.marketing p { margin: 0; }
+.marketing a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.actions button { min-height: 38px; border: 1px solid #191b17; background: transparent; color: inherit; padding: 4px 9px; cursor: pointer; }
+.actions button:last-child { background: #191b17; color: #fff; }
+.marketing :is(a,button):focus-visible { outline: 2px solid #526309; outline-offset: 3px; }

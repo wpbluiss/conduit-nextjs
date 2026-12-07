@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnalyticsPageView } from "@/components/conduit/AnalyticsPageView";
 import { IntakeForm } from "./intake-form";
+import { WorkflowExample } from "./workflow-example";
 import styles from "./integration.module.css";
 
-const title = "Conduit AI | AI Integration for Service Businesses";
-const description = "Founder-led AI integration for service teams across the U.S. Connect your inbox, documents and reporting. Start with one workflow from $3,500.";
+const title = "Conduit AI | AI systems for service businesses";
+const description = "Luis Garcia builds practical AI workflows for lead follow-up, project reporting, and internal knowledge. Start with a workflow review.";
 
 export const metadata: Metadata = {
   title,
@@ -16,87 +17,83 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-const industries = [
-  { name: "Contractors & field service", detail: "Turn quote requests into assigned jobs and field notes into client-ready updates." },
-  { name: "Car washes & multi-location teams", detail: "Route membership, billing and location requests with the right policies and handoff owner." },
-  { name: "Dental front offices", detail: "Handle approved questions about hours, locations and office policies. Keep patient-specific requests with staff." },
-];
-
-const stages = [
-  { name: "Read", detail: "Pull the request from one approved inbox, form or folder." },
-  { name: "Route", detail: "Use your business rules to assign an owner and surface exceptions." },
-  { name: "Draft", detail: "Prepare a reply, report or document from approved sources." },
-  { name: "Review", detail: "Give your team a queue to check, edit and approve the result." },
-];
+function Arrow() {
+  return <svg aria-hidden="true" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 11 11 3M4 3h7v7" /></svg>;
+}
 
 export default function Home() {
   return (
     <div className={styles.site}>
       <AnalyticsPageView />
       <header className={styles.header}>
-        <div className={styles.nav}>
-          <Link href="/" aria-label="Conduit AI home"><Image src="/conduit-wordmark-black.png" alt="Conduit AI" width={186} height={33} priority /></Link>
+        <div className={styles.frame}>
+          <Link href="/" aria-label="Conduit AI home">
+            <Image src="/conduit-wordmark-black.png" alt="Conduit AI" width={174} height={31} priority />
+          </Link>
           <nav aria-label="Main navigation">
-            <a href="#workflows">Workflows</a><a href="#engagements">Engagements</a>
-            <a className={styles.navCta} href="#start">Start a project</a>
+            <a href="#workflows">See the workflow</a>
+            <a href="#engagements">Ways to work</a>
+            <a className={styles.headerCta} href="#start">Talk to Luis <Arrow /></a>
           </nav>
         </div>
       </header>
       <main>
-        <section className={styles.hero}>
-          <div>
-            <p className={styles.kicker}>Founder-led AI integration</p>
-            <h1>Put AI to work<br className={styles.desktopBreak} /> in your business.</h1>
-            <p className={styles.intro}>Connect the inboxes, files and reports your team already uses. I build the workflows that move work forward and give your team the final say.</p>
-            <div className={styles.heroActions}><a href="#start" className={styles.button}>Start a project <span aria-hidden="true">↗</span></a><a href="#workflows" className={styles.textLink}>See how it works</a></div>
-            <p className={styles.byline}>Luis Garcia · Remote implementation across the U.S.</p>
+        <section className={styles.hero} aria-labelledby="home-title">
+          <div className={styles.heroCopy}>
+            <p className={styles.dateline}>AI integration for service businesses</p>
+            <h1 id="home-title">Your leads<br />have a <em>next step.</em></h1>
+            <p className={styles.lede}>
+              I’m Luis Garcia. I build systems that turn inquiries into assigned work and give your team a clear view of what’s been handled, what’s due, and who owns it.
+            </p>
+            <a href="#start" className={styles.button}>Request a workflow review <Arrow /></a>
+            <p className={styles.ctaNote}>Bring one process. Leave with a starting scope.</p>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.panelTitle}>Where we can start</p>
-            <dl>
-              <div><dt>Operations</dt><dd>Requests → assigned work</dd></div>
-              <div><dt>Finance</dt><dd>Approved data → weekly reports</dd></div>
-              <div><dt>Team knowledge</dt><dd>Files → answers, docs and slides</dd></div>
-            </dl>
+          <div className={styles.heroProof} id="workflows">
+            <WorkflowExample />
           </div>
         </section>
-        <section className={styles.section} id="workflows">
-          <p className={styles.kicker}>How it works</p>
-          <h2>Give each step a job.</h2>
-          <p className={styles.sectionIntro}>A workflow can use several AI agents for different steps, with business rules and approvals connecting them. Your team can see what happened and pick up the work when something needs a judgment call.</p>
-          <ol className={styles.steps}>{stages.map(({ name, detail }) => <li key={name}><h3>{name}</h3><p>{detail}</p></li>)}</ol>
-          <div className={styles.industries}>{industries.map(({ name, detail }) => <article key={name}><h3>{name}</h3><p>{detail}</p></article>)}</div>
+
+        <section className={styles.services} aria-labelledby="work-heading">
+          <div className={styles.sectionLead}>
+            <p className={styles.dateline}>Where we start</p>
+            <h2 id="work-heading">The work between the work.</h2>
+            <p>Every repeatable handoff is a place to start. We pick one your team can measure and build it into the tools you use.</p>
+          </div>
+          <dl className={styles.serviceList}>
+            <div><dt>Sales follow-up</dt><dd>Give each inquiry an owner and a due date. Draft replies for review and make overdue follow-ups visible.</dd></div>
+            <div><dt>Project and finance reporting</dt><dd>Turn approved notes and numbers into a weekly update, a client deck, or an exception list.</dd></div>
+            <div><dt>Private team knowledge</dt><dd>Find answers across approved documents. Where the work calls for it, explore a local setup for files and search.</dd></div>
+          </dl>
         </section>
-        <section className={styles.section} id="engagements">
-          <p className={styles.kicker}>Engagements</p>
-          <h2>Start with one workflow.</h2>
-          <div className={styles.offers}>
-            <article>
-              <h3>Workflow pilot</h3><p className={styles.price}>$3,500</p>
-              <p>One workflow, up to two connected tools and one approval owner. Includes implementation, a test against sample requests, team training and handoff.</p>
-              <p className={styles.offerMeta}>Target delivery in two weeks once access and sample data are ready.</p>
-            </article>
-            <article>
-              <h3>Operations integration</h3><p className={styles.price}>$10,000–$20,000+</p>
-              <p>Scoped for teams that need several workflows, role-based access, cross-team handoffs or reporting across locations.</p>
-              <p className={styles.offerMeta}>Fixed proposal after reviewing the tools, data and rollout.</p>
-            </article>
+
+        <section className={styles.offerSection} id="engagements" aria-labelledby="offer-heading">
+          <div className={styles.offerInner}>
+            <div>
+              <p className={styles.dateline}>Work directly with Luis</p>
+              <h2 id="offer-heading">Prove one workflow.<br />Then build the rest.</h2>
+              <p>I came to this work through fire alarm field service. A handoff is only useful when the next person knows what happened and what to do. That’s how I design and test these systems.</p>
+            </div>
+            <div className={styles.offerDetails}>
+              <div><h3>Workflow review</h3><p>Start with a complimentary review. If your process fits, I’ll propose a one-week sample using agreed test data, with no obligation to continue.</p></div>
+              <div><h3>Workflow implementation <span>From $3,500</span></h3><p>One scoped workflow installed in your tools, tested with your team and documented for handoff. Broader projects get a separate scope and price.</p></div>
+              <a href="#start">Tell me what you’re working on <Arrow /></a>
+            </div>
           </div>
         </section>
-        <section className={styles.section} id="work-samples">
-          <p className={styles.kicker}>Work samples</p><h2>Systems we’ve built.</h2>
-          <div className={styles.offers}>
-            <article><h3>Booking and dashboard</h3><p>A client booking flow paired with a staff dashboard for managing appointments.</p></article>
-            <article><h3>Document and signature workflow</h3><p>A workflow for preparing documents, sending signature requests and tracking their status.</p></article>
-          </div>
-        </section>
+
         <section className={styles.intake} id="start">
-          <div><p className={styles.kicker}>Project intake</p><h2>What should work better?</h2><p>Tell me which process you want to improve. I’ll review it and follow up with a starting scope and, if it’s a fit, a time to talk.</p><a href="mailto:luis@conduitai.io" className={styles.textLink}>luis@conduitai.io</a></div>
+          <div className={styles.sectionLead}>
+            <p className={styles.dateline}>Project intake</p>
+            <h2>What keeps falling through?</h2>
+            <p>Describe one recurring task or handoff. I’ll review it and follow up about what to test first.</p>
+            <a className={styles.textLink} href="mailto:luis@conduitai.io">luis@conduitai.io</a>
+          </div>
           <IntakeForm />
         </section>
       </main>
       <footer className={styles.footer}>
-        <Link href="/" aria-label="Conduit AI home"><Image src="/conduit-wordmark-black.png" alt="Conduit AI" width={145} height={26} /></Link>
+        <Link href="/" aria-label="Conduit AI home"><Image src="/conduit-wordmark-black.png" alt="Conduit AI" width={140} height={25} /></Link>
+        <p>West Palm Beach, FL · Remote across the U.S.</p>
         <a href="/blog.html">Articles</a><a href="/legal/privacy">Privacy</a>
       </footer>
     </div>
