@@ -1,6 +1,7 @@
 "use server";
 
 import { createHash } from "node:crypto";
+import { getIntakeDelivery } from "./intake-delivery";
 
 type State = { status: "idle" | "success" | "error"; message: string };
 
@@ -29,9 +30,9 @@ export async function submitIntake(_previous: State, form: FormData): Promise<St
   }
 
   const failure: State = { status: "error", message: "We couldn’t submit your request. Try again or email luis@conduitai.io." };
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.CONDUIT_INTAKE_FROM_EMAIL ?? process.env.RESEND_FROM_EMAIL;
-  if (!key || !from) return failure;
+  const delivery = getIntakeDelivery();
+  if (!delivery) return failure;
+  const { key, from } = delivery;
 
   const message = [
     `Name: ${name}`, `Work email: ${email}`, `Company: ${company}`,
