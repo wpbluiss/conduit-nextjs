@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { PraxisButton } from "@/components/conduit/ui/Button";
 import styles from "./CookieConsentBanner.module.css";
 
+const SITE_ROUTES = new Set(["/", "/about", "/approach", "/pricing", "/trust", "/services", "/work", "/contact", "/faq", "/resources", "/partners"]);
 const STORAGE_KEY = "praxis.cookie_consent";
 
 export type ConsentValue = "accepted" | "declined";
@@ -45,7 +46,7 @@ export function CookieConsentBanner() {
 
   if (!visible) return null;
 
-  if (pathname === "/") {
+  if (SITE_ROUTES.has(pathname) || pathname.startsWith("/services/") || pathname.startsWith("/legal/") || pathname === "/customers" || pathname.startsWith("/customers/")) {
     return (
       <aside aria-label="Optional analytics" className={styles.marketing}>
         <p>Allow optional analytics? <a href="/legal/privacy">Privacy policy</a></p>

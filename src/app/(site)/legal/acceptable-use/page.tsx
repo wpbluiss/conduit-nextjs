@@ -1,14 +1,6 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { PageHeader } from "@/components/marketing/PageHeader";
+import { LegalDocument, siteMetadata } from "@/components/marketing/conduit-site/Content";
 
-export const metadata: Metadata = {
-  title: "Acceptable Use Policy — Praxis",
-  description:
-    "Rules governing permitted and prohibited uses of the Praxis AI workforce platform.",
-};
+export const metadata = siteMetadata("Acceptable Use", "/legal/acceptable-use", "Rules for using the existing Conduit app.");
 
 const SECTIONS = [
   {
@@ -45,55 +37,7 @@ const SECTIONS = [
   },
 ];
 
-export default function AcceptableUsePage() {
-  return (
-    <main className="conduit-bg-canvas">
-      <Navbar />
 
-      <PageHeader
-        caption="Legal"
-        title={
-          <>
-            Acceptable <span className="conduit-ember-text">Use</span>
-          </>
-        }
-        subtitle="Last updated June 2026. Rules governing permitted and prohibited uses of the Praxis AI workforce platform."
-      />
-
-      <section className="conduit-section conduit-bg-canvas border-t border-[var(--color-border-subtle)]">
-        <div className="conduit-container">
-          <div className="max-w-[760px] space-y-10">
-            {SECTIONS.map((s) => (
-              <div key={s.title}>
-                <h2
-                  className="text-[18px] tracking-tight text-[var(--color-cream)]"
-                  style={{ fontFamily: "var(--font-serif)", fontWeight: 500 }}
-                >
-                  {s.title}
-                </h2>
-                <p className="conduit-body-md mt-3">{s.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="max-w-[760px] mt-14 pt-8 border-t border-[var(--color-edge-subtle)] flex flex-col sm:flex-row gap-4 text-[14px] text-[var(--color-cream-mute)]">
-            <Link
-              href="/legal/privacy"
-              className="hover:text-[var(--color-indigo-500)] transition-colors underline underline-offset-4"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/legal/terms"
-              className="hover:text-[var(--color-indigo-500)] transition-colors underline underline-offset-4"
-            >
-              Terms of Service
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
-  );
+export default function LegalPage() {
+  return <LegalDocument title="Acceptable Use" description="Rules for using the existing Conduit app." sections={SECTIONS} />;
 }

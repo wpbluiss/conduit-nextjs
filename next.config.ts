@@ -4,12 +4,12 @@ import { withSentryConfig } from "@sentry/nextjs";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/products", destination: "/#workflows", permanent: true },
-      { source: "/products/praxis-console", destination: "/#workflows", permanent: true },
-      { source: "/products/praxis-hq", destination: "/#workflows", permanent: true },
-      { source: "/products/praxis-mobile", destination: "/#workflows", permanent: true },
-      { source: "/approach", destination: "/#workflows", permanent: true },
-      { source: "/pricing", destination: "/#engagements", permanent: true },
+      { source: "/affiliates.html", destination: "/partners", permanent: true },
+      { source: "/affiliates", destination: "/partners", permanent: true },
+      { source: "/products", destination: "/services", permanent: true },
+      { source: "/products/praxis-console", destination: "/services", permanent: true },
+      { source: "/products/praxis-hq", destination: "/services", permanent: true },
+      { source: "/products/praxis-mobile", destination: "/services", permanent: true },
     ];
   },
   images: {

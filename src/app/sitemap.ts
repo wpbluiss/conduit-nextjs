@@ -1,11 +1,15 @@
 import { MetadataRoute } from "next";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { services } from "@/components/marketing/conduit-site/services";
 
 const BASE = "https://conduitai.io";
 
 const STATIC_ROUTES: MetadataRoute.Sitemap = [
   { url: BASE, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+  ...["services", "work", "approach", "pricing", "contact", "faq", "resources", "partners",
+    ...services.map(({ slug }) => `services/${slug}`),
+  ].map((path) => ({ url: `${BASE}/${path}`, changeFrequency: "monthly" as const })),
   { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/customers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/customers/lunaro`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
